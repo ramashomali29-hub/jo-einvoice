@@ -1,0 +1,7 @@
+item_code,description,unit_price,tax_category
+LAP-01,Business Laptop,650.000,S
+MON-02,27-inch Monitor,180.000,S
+SRV-10,IT Support Service (hour),35.000,S
+EXP-01,Export Server Rack,2400.000,Z
+MED-05,Medical Consultation,50.000,E
+BOOK-03,Accounting Textbook,22.500,S

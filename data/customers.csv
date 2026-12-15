@@ -1,0 +1,5 @@
+customer_id,name,customer_type,tax_number,city
+C001,Petra Tech Solutions,B2B,87654321,Amman
+C002,Aqaba Logistics LLC,B2B,11223344,Aqaba
+C003,Walk-in Customer,B2C,,Amman
+C004,Irbid Medical Center,B2B,,Irbid

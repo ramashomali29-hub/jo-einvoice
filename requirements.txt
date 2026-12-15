@@ -1,0 +1,6 @@
+lxml>=5.0
+openpyxl>=3.1
+qrcode[pil]>=7.4
+pytest>=8.0
+streamlit>=1.50
+pandas>=2.0
