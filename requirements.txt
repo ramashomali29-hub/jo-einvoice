@@ -4,3 +4,5 @@ qrcode[pil]>=7.4
 pytest>=8.0
 streamlit>=1.50
 pandas>=2.0
+mcp>=2,<3
+pydantic>=2

@@ -1,6 +1,6 @@
 # Jordan e-Invoicing & GST Compliance Simulator
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![UBL](https://img.shields.io/badge/e--invoice-UBL%202.1-green) ![Docker](https://img.shields.io/badge/Docker-ready-2496ED) ![Tests](https://img.shields.io/badge/tests-22%20passing-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.12-blue) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-red) ![UBL](https://img.shields.io/badge/e--invoice-UBL%202.1-green) ![Docker](https://img.shields.io/badge/Docker-ready-2496ED) ![Tests](https://img.shields.io/badge/tests-28%20passing-brightgreen)
 
 A Python tool and web dashboard for the full tax-technology flow for Jordan. It takes sales data exported from an ERP system and:
 
@@ -26,10 +26,11 @@ A Python tool and web dashboard for the full tax-technology flow for Jordan. It 
 4. [The dashboard](#the-dashboard)
 5. [Getting started](#getting-started)
 6. [Command-line usage](#command-line-usage)
-7. [Tests and CI](#tests-and-ci)
-8. [How it was built](#how-it-was-built)
-9. [Project structure](#project-structure)
-10. [Limitations and next steps](#limitations-and-next-steps)
+7. [MCP server](#mcp-server)
+8. [Tests and CI](#tests-and-ci)
+9. [How it was built](#how-it-was-built)
+10. [Project structure](#project-structure)
+11. [Limitations and next steps](#limitations-and-next-steps)
 
 ---
 
@@ -247,19 +248,47 @@ It writes to `output/`:
 | `compliance_report.xlsx` | Sheets: Invoices, Validation, Journal, Trial Balance, GST Return |
 | `summary.json` | Machine-readable run summary |
 
+## MCP server
+
+`mcp_server.py` offers the compliance checks to any [Model Context Protocol](https://modelcontextprotocol.io) client, such as Claude Desktop. You can paste an invoice into a chat and ask whether it is correct.
+
+| Tool | What it does |
+|---|---|
+| `check_invoice` | Runs the 8 rules that apply to a single invoice, and compares the printed amounts with the calculated ones |
+| `build_invoice_xml` | Builds UBL 2.1 XML, only if the invoice passes |
+| `list_rules` | Lists the 11 rules |
+
+Rules JO-06, JO-07 and JO-08 (numbering and credit notes) need the company's other invoices, so the result lists them as not checked. All tools are read-only, and nothing is sent to the tax authority.
+
+**Connect Claude Desktop:** open Settings → Developer → Edit Config, add the server with full paths, and restart the app:
+
+```json
+{
+  "mcpServers": {
+    "jordan-einvoice": {
+      "command": "C:\\path\\to\\jo-einvoice\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\jo-einvoice\\mcp_server.py"]
+    }
+  }
+}
+```
+
+The sister project [arabic-doc-qa](https://github.com/ramashomali29-hub/arabic-doc-qa) has an MCP server for Jordan's income tax law. A client can use both at the same time.
+
 ## Tests and CI
 
 ```bash
 python -m pytest -v
 ```
 
-The 22 tests cover:
+The 28 tests cover:
 
 - **Tax engine:** the 16% rate, zero-rated and exempt items, rounding to 3 decimals, and discounts applied before tax.
 - **UBL XML:** the XML totals match the engine, credit notes use type code 381 and reference the original invoice, exempt lines carry an exemption reason, and UUIDs are deterministic.
 - **Validation:** B2B buyers without a tax number, future dates, over-crediting, missing references and numbering gaps.
 - **Clearance:** duplicate submissions and tampered XML are rejected.
 - **Ledger:** entries are balanced and correct, and credit notes reverse them.
+- **Outside invoices and MCP:** each problem is found by the right rule, printed amounts are compared with the calculation, and the tools work through a real MCP client.
 - **End to end:** the full pipeline on the sample data, plus clear errors for bad input.
 
 GitHub Actions runs the tests and the command-line pipeline on every push, then checks that the Docker image builds.
@@ -294,9 +323,11 @@ jo-einvoice/
 │   ├── ledger.py          Journal posting and trial balance
 │   ├── report.py          GST return, reconciliation, Excel report
 │   ├── pipeline.py        End-to-end orchestration
+│   ├── check.py           Checks one invoice from outside the ERP
 │   └── __main__.py        Command-line interface
+├── mcp_server.py          MCP server for Claude Desktop and other clients
 ├── data/                  Sample ERP extract (fictional)
-├── tests/                 22 pytest tests
+├── tests/                 28 pytest tests
 ├── docs/screenshots/      Dashboard screenshots
 ├── Dockerfile
 ├── requirements.txt
