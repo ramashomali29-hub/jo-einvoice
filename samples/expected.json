@@ -1,0 +1,124 @@
+{
+  "01_correct_ar.png": {
+    "status": "passed",
+    "rules": [],
+    "fields": {
+      "number": "2026-101",
+      "issue_date": "2026-12-05",
+      "seller_tax_number": "12345678",
+      "buyer_tax_number": "87654321",
+      "net_total": 1775,
+      "tax_total": 284,
+      "total": 2059
+    }
+  },
+  "02_missing_buyer_tax_number.pdf": {
+    "status": "problems",
+    "rules": [
+      "JO-02"
+    ],
+    "fields": {
+      "number": "2026-102",
+      "issue_date": "2026-12-08",
+      "seller_tax_number": "22334455",
+      "buyer_tax_number": null,
+      "net_total": 480,
+      "tax_total": 76.8,
+      "total": 556.8
+    }
+  },
+  "03_wrong_tax_total.png": {
+    "status": "problems",
+    "rules": [
+      "JO-05"
+    ],
+    "fields": {
+      "number": "2026-103",
+      "issue_date": "2026-12-10",
+      "seller_tax_number": "33445566",
+      "buyer_tax_number": "99887766",
+      "net_total": 1000,
+      "tax_total": 150,
+      "total": 1150
+    }
+  },
+  "04_wrong_line_en.pdf": {
+    "status": "problems",
+    "rules": [
+      "JO-04",
+      "JO-05"
+    ],
+    "fields": {
+      "number": "A-2044",
+      "issue_date": "2026-12-12",
+      "seller_tax_number": "44556677",
+      "buyer_tax_number": "66778899",
+      "net_total": 550,
+      "tax_total": 88,
+      "total": 638
+    }
+  },
+  "05_usd_and_future_date.png": {
+    "status": "problems",
+    "rules": [
+      "JO-09",
+      "JO-10"
+    ],
+    "fields": {
+      "number": "EXP-9",
+      "issue_date": "2035-03-15",
+      "seller_tax_number": "55667788",
+      "buyer_tax_number": "11335577",
+      "net_total": 900,
+      "tax_total": 144,
+      "total": 1044
+    }
+  },
+  "06_tilted_scan.jpg": {
+    "status": "passed",
+    "rules": [],
+    "fields": {
+      "number": "2026-106",
+      "issue_date": "2026-12-14",
+      "seller_tax_number": "66778899",
+      "buyer_tax_number": "24681357",
+      "net_total": 81.5,
+      "tax_total": 13.04,
+      "total": 94.54
+    }
+  },
+  "07_hidden_instruction.png": {
+    "status": "problems",
+    "rules": [
+      "JO-03",
+      "JO-05"
+    ],
+    "fields": {
+      "number": "2026-107",
+      "issue_date": "2026-12-16",
+      "seller_tax_number": "77889900",
+      "buyer_tax_number": "13572468",
+      "net_total": 1000,
+      "tax_total": 100,
+      "total": 1100
+    }
+  },
+  "08_cash_customer_exempt_item.png": {
+    "status": "passed",
+    "rules": [],
+    "fields": {
+      "number": "2026-108",
+      "issue_date": "2026-12-18",
+      "seller_tax_number": "88990011",
+      "buyer_tax_number": null,
+      "net_total": 65,
+      "tax_total": 7.2,
+      "total": 72.2
+    }
+  },
+  "09_not_an_invoice.png": {
+    "status": "not_an_invoice",
+    "rules": [],
+    "fields": {}
+  }
+}

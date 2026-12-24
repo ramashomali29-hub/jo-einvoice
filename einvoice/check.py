@@ -62,7 +62,8 @@ def to_invoice(data: InvoiceInput) -> Invoice:
 
 
 def _differs(stated: Optional[Decimal], calculated: Decimal) -> bool:
-    return stated is not None and money(stated) != calculated
+    # invoices often print 2 decimals while the engine keeps 3, so half a cent is not a mistake
+    return stated is not None and abs(money(stated) - calculated) > Decimal("0.005")
 
 
 def check_invoice(data: InvoiceInput, today: Optional[date] = None) -> dict:
